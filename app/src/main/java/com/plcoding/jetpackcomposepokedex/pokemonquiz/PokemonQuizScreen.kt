@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.plcoding.jetpackcomposepokedex.R
 import com.plcoding.jetpackcomposepokedex.ui.theme.Roboto
+import com.plcoding.jetpackcomposepokedex.ui.theme.lightGreen
+import com.plcoding.jetpackcomposepokedex.ui.theme.lightRed
 import com.plcoding.jetpackcomposepokedex.ui.theme.lightYellow
 
 @Composable
@@ -105,6 +107,65 @@ fun PokemonQuizScreen(navController: NavHostController) {
                     }
                     Text(
                         text = "Guess which generation each Pokemon is from",
+                        fontSize = 15.sp,
+                        textAlign = TextAlign.Left,
+                        color = Color.Black,
+                        modifier = Modifier
+                            .padding(vertical = 4.dp)
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = "Arrow Right",
+                    tint = Color.Black,
+                    modifier = Modifier
+                        .size(32.dp)
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(
+            onClick = {
+                navController.navigate("generation_to_pokemon_quiz")
+            },
+            colors = ButtonDefaults.buttonColors(
+                backgroundColor = lightGreen
+            ),
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(2.dp, RoundedCornerShape(8.dp))
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_location),
+                    contentDescription = "Generation",
+                    modifier = Modifier
+                        .padding(horizontal = 8.dp)
+                        .size(30.dp)
+                )
+                Column(
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .weight(1f)
+                ) {
+                    Row {
+                        Text(
+                            text = "Generation → Pokemon",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    Text(
+                        text = "Guess which generation each Pokémon belongs to",
                         fontSize = 15.sp,
                         textAlign = TextAlign.Left,
                         color = Color.Black,

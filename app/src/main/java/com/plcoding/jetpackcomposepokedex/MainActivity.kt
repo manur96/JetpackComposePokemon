@@ -37,6 +37,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.plcoding.jetpackcomposepokedex.pokemondetail.PokemonDetailScreen
 import com.plcoding.jetpackcomposepokedex.pokemonlist.PokemonListScreen
+import com.plcoding.jetpackcomposepokedex.pokemonquiz.GenToPokemonQuiz
 import com.plcoding.jetpackcomposepokedex.pokemonquiz.PokemonQuizScreen
 import com.plcoding.jetpackcomposepokedex.pokemonquiz.PokemonToGenerationQuiz
 import com.plcoding.jetpackcomposepokedex.ui.theme.JetpackComposePokedexTheme
@@ -91,6 +92,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("pokemon_to_generation_quiz") {
                             PokemonToGenerationQuiz(navController = navController)
+                        }
+                        composable("generation_to_pokemon_quiz") {
+                            GenToPokemonQuiz(navController = navController)
                         }
                     }
                 }

@@ -1,4 +1,4 @@
-package com.plcoding.jetpackcomposepokedex.pokemonquiz
+package com.plcoding.jetpackcomposepokedex.pokemonquiz.viewmodels
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,6 +14,7 @@ import com.plcoding.jetpackcomposepokedex.util.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.collections.plus
 import kotlin.random.Random
 
 @HiltViewModel
@@ -24,7 +25,8 @@ class PokemonQuizViewModel @Inject constructor(
     private val _pokemonInfo = mutableStateOf<Resource<Pokemon>>(Resource.Loading())
     val pokemonInfo: State<Resource<Pokemon>> = _pokemonInfo
 
-    private val _pokemonGeneration = mutableStateOf<Resource<PokemonSpeciesResponse>>(Resource.Loading())
+    private val _pokemonGeneration =
+        mutableStateOf<Resource<PokemonSpeciesResponse>>(Resource.Loading())
     val pokemonGeneration: State<Resource<PokemonSpeciesResponse>> = _pokemonGeneration
 
     private val _generations = mutableStateOf<Resource<GenerationResponse>>(Resource.Loading())
@@ -81,7 +83,8 @@ class PokemonQuizViewModel @Inject constructor(
 
                 if (filteredGenerations.size >= 3) {
                     val generationsToShow = filteredGenerations.shuffled().take(3) + Generation(
-                        currentGenerationName ?: "", _pokemonGeneration.value.data?.generation?.url ?: ""
+                        currentGenerationName ?: "",
+                        _pokemonGeneration.value.data?.generation?.url ?: ""
                     )
                     _randomGenerations.value = generationsToShow.shuffled()
                 }
@@ -127,10 +130,10 @@ class PokemonQuizViewModel @Inject constructor(
     }
 
     fun addCorrectAnswer() {
-        _pokemonGuessed.intValue = _pokemonGuessed.intValue + 1
+        _pokemonGuessed.intValue += 1
     }
 
     fun addPokemonCount() {
-        _pokemonCount.intValue = _pokemonCount.intValue + 1
+        _pokemonCount.intValue += 1
     }
 }
